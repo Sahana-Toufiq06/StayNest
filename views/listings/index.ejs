@@ -1,0 +1,160 @@
+<% layout("/layouts/boilerplate") %>
+<% if(typeof noResults !== "undefined" && noResults){ %>
+   <p style="color:red; text-align:center;">
+      No results— showing all listings
+   </p>
+<% } %>
+<style>
+     .filters{
+        display:flex;
+        flex-wrap:wrap;
+        margin-top:2rem;
+     }
+     .filter{
+        margin-right:2rem;
+        text-align:center;
+        opacity:0.7;
+     }
+     .filter:hover{
+       opacity:1;
+       transform:scale(1.1);
+       cursor: pointer;
+     }
+     .filter p{
+       font-size: 0.8rem;
+     }
+     .tax-info{
+        display:none;
+     }
+     .Tax-toggle{
+        border:1px solid black;
+        border-radius:0.8rem;
+        height:2.5rem;
+        padding:1rem;
+        display:flex;
+        align-items:center;
+        margin-left:4rem;
+     }
+     .filter a{
+         text-decoration:none;
+         color:inherit;
+     }
+     .active-Filter{
+         opacity:1;
+         color:#ff385c;
+         transform:scale(1.1);
+     }
+     .active-Filter i{
+         color:#ff385c;
+     }
+</style>
+<div class="filters mt-3">
+     
+     <div class="filter <%= activeFilter === 'Trending' ? 'active-Filter' : ''%>">
+        <a href="/listings/filter/Trending">
+         <div><i class="fa-solid fa-fire"></i></div>
+         <p>Trending</p>
+        </a> 
+     </div>
+      <div class="filter <%= activeFilter === 'Rooms' ? 'active-Filter' : ''%>">
+        <a href="/listings/filter/Rooms">
+         <div><i class="fa-solid fa-bed"></i></div>
+         <p>Rooms</p>
+         </a>
+     </div>
+    <div class="filter <%= activeFilter === 'IconicCities' ? 'active-Filter' : ''%>">
+         <a href="/listings/filter/IconicCities">
+         <div><i class="fa-solid fa-mountain-city"></i></div>
+         <p>Iconic Cities</p>
+         </a>
+     </div>
+      <div class="filter <%= activeFilter === 'AmazingPool' ? 'active-Filter' : ''%>">
+        <a href="/listings/filter/AmazingPool">
+         <div><i class="fa-solid fa-person-swimming"></i></div>
+         <p>Amazing-pool</p>
+         </a>
+     </div>
+     <div class="filter <%= activeFilter === 'Cabine' ? 'active-Filter' : ''%>">
+         <a href="/listings/filter/Cabine">
+         <div><i class="fa-brands fa-fort-awesome"></i></div>
+         </a>
+         <p>Cabines</p>
+     </div>
+      <div class="filter <%= activeFilter === 'Beach' ? 'active-Filter' : ''%>">
+        <a href="/listings/filter/Beach">
+         <div><i class="fa-solid fa-umbrella-beach"></i></div>
+         <p>Beach</p>
+         </a>
+     </div>
+     <div class="filter <%= activeFilter === 'Luxury' ? 'active-Filter' : ''%>">
+         <a href="/listings/filter/Luxury">
+         <div><i class="fa-regular fa-gem"></i></div>
+         <p>Luxury</p>
+         </a>
+     </div>
+     <div class="filter <%= activeFilter === 'Farms' ? 'active-Filter' : ''%>">
+         <a href="/listings/filter/Farms">
+         <div><i class="fa-solid fa-tractor"></i></div>
+         <p>Farms</p>
+         </a>
+     </div>
+      <div class="filter <%= activeFilter === 'Arctic' ? 'active-Filter' : ''%>">
+        <a href="/listings/filter/Arctic">
+         <div><i class="fa-solid fa-snowflake"></i></div>
+         <p>Arctic</p>
+         </a>
+     </div>
+     <div class="filter <%= activeFilter === 'Domes' ? 'active-Filter' : ''%>">
+        <a href="/listings/filter/Domes">
+         <div><i class="fa-solid fa-igloo"></i></div>
+         <p>Domes</p>
+         </a>
+     </div>
+      <div class="filter <%= activeFilter === 'Breakfast' ? 'active-Filter' : ''%>">
+        <a href="/listings/filter/Breakfast">
+         <div><i class="fa-solid fa-utensils"></i></div>
+         <p>Breakfast</p>
+         </a>
+     </div>
+     <div class="Tax-toggle">
+        <div class="form-check-reverse form-switch">
+         <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+         <label class="form-check-label" for="switchCheckDefault">Display Total after Taxes</label>
+        </div>
+     </div>
+</div>
+
+ <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 row-cols-xsm-1 mt-4">
+            <%for(let listing of allListings){ %>    
+                 <a href="/listings/<%=listing._id%>" class="listing-link">
+                      <div class="card col">
+                          <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_image" style="height:20rem;">
+                            <div class="card-img-overlay"></div>
+                              <div class="card-body">
+                               <p class="card-text">
+                                 <b><%=listing.title%> <br></b>
+                                     &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %> /night
+                                     <i class="tax-info"> + 18% GST</i>
+                                </p>
+                              </div>
+                      </div>
+                 </a>
+           <% } %>
+</div>   
+<script>
+     let switchTax = document.getElementById('switchCheckDefault');
+     switchTax.addEventListener("click",()=>{
+       let taxInfo = document.getElementsByClassName("tax-info");
+       for(Info of taxInfo){
+           if(Info.style.display != "inline"){
+                Info.style.display = "inline";
+           }else{
+                Info.style.display = "none";
+           }
+              
+       }
+     });
+</script>
+
+
+

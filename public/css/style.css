@@ -1,0 +1,151 @@
+body{
+     font-family: 'Plus Jakarta Sans', sans-serif !important;
+     letter-spacing: 0.3px;
+     display:flex;
+     flex-direction: column;
+     min-height: 100vh;
+} 
+.container{
+     flex:1;
+}
+/* navbar */
+
+
+.navbar{
+    height:5rem;
+    background-color:white;
+}
+.fa-campground{
+    color:#FF5A5F;
+    height:2rem;
+}
+.nav-link{
+     color:#222222 !important;
+}
+
+
+/* footer */
+
+
+.f-info{
+     background-color:#ebebeb;
+     height:8rem;
+     display:flex;
+     justify-content:center;
+     flex-wrap:wrap;
+     align-items:space-evenly;
+     text-align:center;
+}
+.f-info-links a{
+    text-decoration:none;
+    margin-right:0.2rem;
+    color:black;
+}
+.f-info-links a:hover{
+      text-decoration:underline;
+}
+.f-info-social,.f-info-links,.f-info-brand{
+    width:100%;  
+    display:flex;
+    align-items:center;
+    justify-content:center;   
+}
+.f-info-social i {
+     font-size:1.2rem;
+     margin-right:1rem;
+}
+
+/* cards */
+.card{
+     border:none !important;
+     margin-bottom:2rem;
+}
+.card-img-top{
+     border-radius:2rem !important;
+     width:100% !important;
+     object-fit:cover !important;
+}
+.card-body {
+    padding:0 !important;
+}
+.card-text p{
+     font-weight:400 !important;
+}
+.listing-link{
+     text-decoration: none;
+}
+
+
+/* card effect */
+.card-img-overlay{
+     opacity:0;
+}
+.card-img-overlay:hover{
+     opacity:0.2;
+     background-color:white;
+}
+
+/* new page  */
+.add-btn{
+     background-color: #FF5A5F !important;
+     border:none !important;
+     height:3rem !important;
+     width:6rem !important;
+     margin-left:500px;
+}
+
+/* edit page */
+.edit-btn{
+     background-color: #FF5A5F !important;
+     border:none !important;
+}
+
+/* show page */
+.show-img{
+      height:30vh;
+}
+.btns{
+     display:flex;
+}
+.show-card{
+      padding-left:0;
+      padding-right:0;
+}
+
+/* review card */
+.review-card{
+      border:0.2px solid rgb(180, 173, 173) !important;
+}
+
+/* login */
+.login{
+      height:400px;
+      width:600px;
+      margin:auto;
+      margin-top:20px;
+}
+.login h1{
+      text-align:center;
+      font-style:italic;
+      margin-bottom:40px;
+}
+.login button{
+     height:2rem !important;
+     width:6rem !important;
+}
+/* signup */
+.signup{
+      height:400px;
+      width:600px;
+      margin:auto;
+      margin-top:20px;
+}
+.signup h1{
+      text-align:center;
+      font-style:italic;
+      margin-bottom:40px;
+}
+.signup button{
+     height:2rem !important;
+     width:6rem !important;
+}
